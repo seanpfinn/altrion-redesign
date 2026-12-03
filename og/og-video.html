@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Altrion OG video</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#073121}
+#c{position:relative;width:1200px;height:630px;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%,#0b4a32 0,#073121 60%);font-family:Outfit,sans-serif;color:#fff}
+.brand{position:absolute;left:56px;top:44px;display:flex;align-items:center;gap:12px;will-change:transform,opacity}
+.brand svg{width:40px;height:40px}.brand b{font:700 22px/1 Outfit;letter-spacing:.12em}
+h1{position:absolute;left:56px;top:118px;margin:0;font:700 66px/1.0 Outfit;letter-spacing:-.03em;width:560px}
+h1 span{display:block;will-change:transform,opacity,filter}
+.sub{position:absolute;left:56px;top:338px;width:470px;font:400 22px/1.45 Outfit;color:rgba(255,255,255,.82);will-change:opacity,transform}
+.pill{position:absolute;left:56px;top:446px;height:56px;padding:0 28px;border-radius:999px;background:#fff;color:#073121;font:600 21px/56px Outfit;will-change:opacity,transform}
+.stage{position:absolute;left:660px;top:70px;width:480px;height:470px}
+.tile{position:absolute;left:0;top:0;width:430px;height:46px;border-radius:10px;background:#fff;color:#0d1814;display:flex;justify-content:space-between;align-items:center;padding:0 16px;box-sizing:border-box;font:500 18px/1 Outfit;box-shadow:0 12px 30px -16px rgba(0,0,0,.6);will-change:transform,filter}
+.tile b{font-weight:600}
+.total{position:absolute;left:0;top:396px;width:430px;border-top:2px solid #fff;display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px 0;box-sizing:border-box;will-change:opacity,transform}
+.total b{font:700 15px/1 Outfit;letter-spacing:.1em}.total span{font:700 42px/1 Outfit;letter-spacing:-.02em}
+.ticker{position:absolute;left:0;right:0;bottom:0;height:46px;border-top:1px solid rgba(255,255,255,.16);overflow:hidden;background:#04221a}
+.tk{position:absolute;top:0;white-space:nowrap;font:500 17px/46px Outfit;color:rgba(255,255,255,.78);will-change:transform}
+.tk i{font-style:normal;color:#8fc4a9;margin:0 18px}
+</style></head><body><div id="c">
+<div class="brand" id="brand"><svg viewBox="60 60 486 486"><path d="M303 73 L80 508 L303 360 Z" fill="#fff" opacity="1"/><path d="M278 75 L109 141 C100 215 105 290 135 355 L163 300 C150 255 148 215 152 174 L250 135 Z" fill="#fff" opacity="1"/><path d="M242 426 L303 470 L303 523 C272 504 238 481 205 451 Z" fill="#fff" opacity="1"/><path d="M303 73 L526 508 L303 360 Z" fill="#fff" opacity="0.8"/><path d="M328 75 L497 141 C506 215 501 290 471 355 L443 300 C456 255 458 215 454 174 L356 135 Z" fill="#fff" opacity="0.8"/><path d="M364 426 L303 470 L303 523 C334 504 368 481 401 451 Z" fill="#fff" opacity="0.8"/></svg><b>ALTRION</b></div>
+<h1><span id="l1">Your entire</span><span id="l2">financial picture.</span><span id="l3">Perfectly clear.</span></h1>
+<p class="sub" id="sub">Every bank, brokerage, retirement and crypto account in one read-only view.</p>
+<div class="pill" id="pill">Start your 14-day trial</div>
+<div class="stage" id="stage"></div>
+<div class="total" id="total" style="left:660px;top:466px"><b>ONE VIEW</b><span>$242,005</span></div>
+<div class="ticker"><div class="tk" id="tk"></div></div>
+</div>
+<script>
+var A=[['Checking','$8,240'],['High-yield savings','$21,500'],['Brokerage','$48,310'],['401(k)','$112,900'],['Roth IRA','$34,760'],['Exchange','$9,880'],['BTC wallet','$6,415']];
+var SC=[[-110,20,-8],[120,-30,6],[-60,150,5],[140,170,-5],[-140,300,7],[60,330,-6],[0,90,3]];
+var st=document.getElementById('stage');A.forEach(function(a){var d=document.createElement('div');d.className='tile';d.innerHTML='<b>'+a[0]+'</b><span>'+a[1]+'</span>';st.appendChild(d)});
+var tiles=[].slice.call(st.children);
+var unit='Read-only<i>/</i>Never moves your money<i>/</i>Bank, brokerage, 401(k), IRA and crypto<i>/</i>$15 a month<i>/</i>14 days free<i>/</i>altrion.ai<i>/</i>';
+var tk=document.getElementById('tk');tk.innerHTML=unit+unit+unit;
+function cl(x){return Math.max(0,Math.min(1,x))}
+function eo(x){x=cl(x);return 1-Math.pow(1-x,3)}
+function eio(x){x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function spring(x){x=cl(x);return 1-Math.exp(-6.5*x)*Math.cos(9*x)}
+function set(el,o,y,blur){el.style.opacity=o;el.style.transform='translate3d(0,'+y.toFixed(2)+'px,0)';if(blur!==undefined)el.style.filter=blur>.05?'blur('+blur.toFixed(2)+'px)':'none'}
+function render(t){
+  var b=eo((t-.1)/.6);set(document.getElementById('brand'),b,(1-b)*-12);
+  [['l1',.35],['l2',.6],['l3',1.0]].forEach(function(q){var e=eo((t-q[1])/.9);set(document.getElementById(q[0]),cl((t-q[1])/.25),(1-e)*18,(1-e)*14)});
+  var s=eo((t-1.7)/.7);set(document.getElementById('sub'),cl((t-1.7)/.25),(1-s)*16);
+  tiles.forEach(function(d,i){var a=cl((t-.2-i*.08)/.25);var e=eio((t-2.4)/2.2);var sc=SC[i];
+    var x=sc[0]*(1-e),y=sc[1]*(1-e)+i*52*e,r=sc[2]*(1-e),bl=(1-e)*(i%2?7:4.5);
+    d.style.opacity=a;d.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) rotate('+r.toFixed(3)+'deg)';d.style.filter=bl>.05?'blur('+bl.toFixed(2)+'px)':'none'});
+  var tt=cl((t-4.6)/.25),ts=spring((t-4.6)/1.1);set(document.getElementById('total'),tt,(1-ts)*20);
+  var p=cl((t-5.6)/.25),ps=spring((t-5.6)/1.0);var pl=document.getElementById('pill');pl.style.opacity=p;pl.style.transform='translate3d(0,'+((1-ps)*24).toFixed(2)+'px,0)';
+  tk.style.transform='translate3d('+(-Math.round(t*60))+'px,0,0)';
+}
+window.render=render;render(8);
+</script></body></html>

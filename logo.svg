@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 60 486 486" role="img" aria-label="Altrion">
+  <!-- Rebuilt vector of the Altrion mark from the raster on altrion.ai. Replace with the client's master vector before launch. -->
+  <g class="lt" fill="#4A9A72">
+    <path d="M303 73 L80 508 L303 360 Z"/>
+    <path d="M278 75 L109 141 C100 215 105 290 135 355 L163 300 C150 255 148 215 152 174 L250 135 Z"/>
+    <path d="M242 426 L303 470 L303 523 C272 504 238 481 205 451 Z"/>
+  </g>
+  <g class="dk" fill="#0B7A55">
+    <path d="M303 73 L526 508 L303 360 Z"/>
+    <path d="M328 75 L497 141 C506 215 501 290 471 355 L443 300 C456 255 458 215 454 174 L356 135 Z"/>
+    <path d="M364 426 L303 470 L303 523 C334 504 368 481 401 451 Z"/>
+  </g>
+</svg>
