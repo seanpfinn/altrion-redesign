@@ -62,7 +62,7 @@ Model: Nano Banana Pro (t2i-gemini-3-pro), 2K. Four generations, $0.72 total.
 | Security band | Glass pane, left half frosted, right half clear, on deep forest |
 | Not used | Lens lying flat (alt hero), glass vault block (too busy) |
 
-Generated concept art: approve or replace before launch. Both images are **currently hotlinked from media.flora.ai** because the build sandbox couldn't download them. Before launch, export them from Flora, save as `img/hero-lens.jpg` and `img/glass-pane.jpg` (WebP 1x/2x + JPEG fallback), and rebuild with the default paths.
+Generated concept art: approve or replace before launch. `fetch-media.sh` runs as the Vercel build step and downloads both images (plus Altrion's six product screenshots) into `img/`, so the page serves them from its own domain. Before launch, commit the final files into `img/` and drop the build step.
 
 ## Pattern references (Mobbin, structure only)
 
@@ -76,7 +76,7 @@ Generated concept art: approve or replace before launch. Both images are **curre
 
 - **Logo** is a vector rebuild traced from the raster on altrion.ai. Replace with the client's master vector; regenerate `favicon.svg` and the PNG icons.
 - **Fonts:** headings are set in the stack `"F37 Lineca", Outfit`. Lineca is licensed; drop the client's `F37LinecaGreek-VF.woff2` into `/fonts` and uncomment the `@font-face` note in `<head>`. Previews show Outfit.
-- **Product screenshots** hotlink from altrion.ai/img; move them to the new host at launch.
+- **Product screenshots** are copied from altrion.ai/img at build time by `fetch-media.sh`.
 - **Sample accounts** in the scroll story are illustrative and labeled as such.
 - **Confirm:** trial signup URL (all CTAs currently go to /login), SOC 2 timeline wording, which features to name in pricing (Ask Altrion, Clearflow, Scenario Modeler are from the FAQ).
 - No invented stats, prices, testimonials or awards.
