@@ -54,13 +54,14 @@ Three compositions were sketched in grayscale before building: (A) typographic m
 ## Imagery (Flora)
 
 Project: altrion.ai redesign, Site redesigns folder — https://app.flora.ai/projects/ns75vq55cjpv9vym3ttw5a4kzn8kddnc
-Model: Nano Banana Pro (t2i-gemini-3-pro), 2K. Four generations, $0.72 total.
+Model: Nano Banana Pro (t2i-gemini-3-pro), 2K. Eight generations over two rounds, $1.44 total. Round 2 pushed both images more abstract, toward the focus concept.
 
 | Used for | Prompt summary |
 |---|---|
-| Hero band | Clear optical lens on edge, deep forest #073121, cool green rim light, empty top half |
-| Security band | Glass pane, left half frosted, right half clear, on deep forest |
-| Not used | Lens lying flat (alt hero), glass vault block (too busy) |
+| Hero band (round 2) | Blurred green light converging on one sharp two-tone glass ridge, echoing the mark's split arrowhead |
+| Security band (round 2) | Fluted glass, frosted on the left, clear on the right |
+| Alternates | Receding glass planes in a focus gradient (runner-up hero); round 1 lens and glass pane |
+| Not used | Glass vault block, ring of glass shards on gray (off-brand background) |
 
 Generated concept art: approve or replace before launch. `fetch-media.sh` runs as the Vercel build step and downloads both images (plus Altrion's six product screenshots) into `img/`, so the page serves them from its own domain. Before launch, commit the final files into `img/` and drop the build step.
 
